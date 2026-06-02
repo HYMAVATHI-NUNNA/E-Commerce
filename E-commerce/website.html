@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase - Online Shopping</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amazon+Ember:wght@400;500;700&family=Arial&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="container">
+          <div class="header-content">
+            <a href="#" class="logo" onclick="goHome()">
+              <span>Shop</span><span class="logo-accent">Ease</span>
+              <span class="logo-tag">.com</span>
+            </a>
+
+            <div class="location">
+              <i class="fas fa-map-marker-alt"></i>
+              <div class="location-text">
+                <small>Deliver to</small>
+                <span id="userLocation">All India</span>
+              </div>
+            </div>
+
+            <div class="search-container">
+              <select class="search-category" id="searchCategory">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Fashion</option>
+                <option value="accessories">Home & Kitchen</option>
+                <option value="sports">Sports</option>
+              </select>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search ShopEase"
+                class="search-input"
+              />
+              <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+
+            <div class="header-menu">
+              <div class="menu-item" id="signInMenu">
+                <small>Hello, sign in</small>
+                <span class="menu-bold">Account & Lists</span>
+              </div>
+              <div class="menu-item" id="signOutMenu" style="display: none">
+                <small>Hello,</small>
+                <span class="menu-bold" id="userName">User</span>
+              </div>
+              <div class="menu-item">
+                <small>Returns</small>
+                <span class="menu-bold">& Orders</span>
+              </div>
+              <button class="wishlist-btn" id="wishlistBtn">
+                <i class="fas fa-heart"></i>
+                <span class="wishlist-count" id="wishlistCount">0</span>
+                <span class="btn-text">Wishlist</span>
+              </button>
+              <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+                <span class="cart-text">Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <div class="container">
+          <button class="menu-all">
+            <i class="fas fa-bars"></i>
+            All
+          </button>
+          <ul class="nav-links">
+            <li>
+              <a href="#" onclick="showSection('home')"
+                ><i class="fas fa-fire"></i> Best Sellers</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="filterByCategory('electronics')">Mobiles</a>
+            </li>
+            <li>
+              <a href="#" onclick="showSection('orders')"
+                ><i class="fas fa-box"></i> Your Orders</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="filterByCategory('electronics')"
+                >Electronics</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="filterByCategory('clothing')">Fashion</a>
+            </li>
+            <li>
+              <a href="#" onclick="filterByCategory('accessories')"
+                >Home & Kitchen</a
+              >
+            </li>
+          </ul>
+          <a href="#" class="prime-link" id="primeLink">
+            <i class="fas fa-star"></i> Try Prime
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <div class="container">
+        <!-- Home Section -->
+        <section id="homeSection">
+          <section class="hero">
+            <div class="hero-banner">
+              <h1>Big Sale Live Now!</h1>
+              <p>Up to 70% off on Electronics & Fashion</p>
+              <button class="shop-now-btn" onclick="showSection('products')">
+                Shop Now
+              </button>
+            </div>
+          </section>
+          <div class="hero-gradient"></div>
+
+          <section class="category-section">
+            <h2>Shop by Category</h2>
+            <div class="category-cards">
+              <div class="cat-card" onclick="filterByCategory('electronics')">
+                <h3>Electronics</h3>
+                <img src="electronics.jpg" alt="Electronics" />
+                <a href="#">Shop now</a>
+              </div>
+              <div class="cat-card" onclick="filterByCategory('clothing')">
+                <h3>Fashion</h3>
+                <img src="fashion.jpg" alt="Fashion" />
+                <a href="#">Shop now</a>
+              </div>
+              <div class="cat-card" onclick="filterByCategory('accessories')">
+                <h3>Home & Kitchen</h3>
+                <img src="home&kitchen.jpg" alt="Home" />
+                <a href="#">Shop now</a>
+              </div>
+              <div class="cat-card" onclick="filterByCategory('sports')">
+                <h3>Sports & Outdoors</h3>
+                <img src="sroprs&outdoors.jpg" alt="Sports" />
+                <a href="#">Shop now</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="products-section">
+            <div class="products-header">
+              <h2>Featured Products</h2>
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="electronics">
+                  Electronics
+                </button>
+                <button class="filter-tab" data-filter="clothing">
+                  Fashion
+                </button>
+                <button class="filter-tab" data-filter="accessories">
+                  Home
+                </button>
+                <button class="filter-tab" data-filter="sports">Sports</button>
+              </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+          </section>
+        </section>
+
+        <!-- Product Details Section -->
+        <section id="productDetailsSection" style="display: none">
+          <div class="breadcrumb" id="breadcrumb">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <span>/</span>
+            <a href="#" onclick="showSection('products')">Products</a>
+            <span>/</span>
+            <span id="breadcrumbProduct">Product Name</span>
+          </div>
+          <div class="product-details-container" id="productDetails">
+            <!-- Product details will be loaded here -->
+          </div>
+        </section>
+
+        <!-- Wishlist Section -->
+        <section id="wishlistSection" style="display: none">
+          <h2>My Wishlist</h2>
+          <div class="products-grid" id="wishlistGrid"></div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cartSection" style="display: none">
+          <h2>Shopping Cart</h2>
+          <div class="cart-main" id="cartMain"></div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="ordersSection" style="display: none">
+          <h2>Your Orders</h2>
+          <div class="orders-list" id="ordersList"></div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="checkoutSection" style="display: none">
+          <h2>Checkout</h2>
+          <div class="checkout-container">
+            <div class="checkout-main">
+              <div class="checkout-section">
+                <h3>Shipping Address</h3>
+                <form id="addressForm">
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    id="fullName"
+                    required
+                  />
+                  <input
+                    type="text"
+                    placeholder="Address"
+                    id="address"
+                    required
+                  />
+                  <input type="text" placeholder="City" id="city" required />
+                  <input type="text" placeholder="State" id="state" required />
+                  <input
+                    type="text"
+                    placeholder="PIN Code"
+                    id="pincode"
+                    required
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    id="phone"
+                    required
+                  />
+                </form>
+              </div>
+              <div class="checkout-section">
+                <h3>Payment Method</h3>
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="payment" value="card" checked />
+                    <i class="fas fa-credit-card"></i>
+                    <span>Credit/Debit Card</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="payment" value="upi" />
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>UPI</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="payment" value="cash" />
+                    <i class="fas fa-money-bill"></i>
+                    <span>Cash on Delivery</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="checkout-sidebar">
+              <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-items" id="summaryItems"></div>
+                <div class="summary-total">
+                  <div class="summary-row">
+                    <span>Items (<span id="summaryItemCount">0</span>):</span>
+                    <span id="summaryItemsPrice">$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span class="free-shipping">FREE</span>
+                  </div>
+                  <div class="summary-row total">
+                    <span>Order Total:</span>
+                    <span id="summaryTotal">$0.00</span>
+                  </div>
+                </div>
+                <button class="place-order-btn" id="placeOrderBtn">
+                  Place Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>Sign In</h2>
+              <button class="close-modal" id="closeLogin">&times;</button>
+            </div>
+            <form id="loginForm">
+              <div class="form-group">
+                <label>Email or mobile phone number</label>
+                <input type="email" id="loginEmail" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required />
+              </div>
+              <button type="submit" class="auth-btn">Sign In</button>
+              <div class="auth-links">
+                <a href="#">Forgot password?</a>
+              </div>
+              <div class="auth-divider">
+                <span>New to ShopEase?</span>
+              </div>
+              <button type="button" class="auth-btn secondary" id="signupBtn">
+                Create your Amazon account
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h2>Shopping Cart</h2>
+        <button class="close-cart" id="closeCart">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          Subtotal (<span id="cartItemCount">0</span> items):
+          <span class="price" id="cartTotal">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-overlay" id="wishlistOverlay"></div>
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+      <div class="wishlist-header">
+        <h2>My Wishlist</h2>
+        <button class="close-wishlist" id="closeWishlist">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="wishlist-items" id="wishlistItems"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="back-to-top">
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          Back to top
+        </button>
+      </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-col">
+            <h4>Get to Know Us</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press Releases</a></li>
+              <li><a href="#">Sustainability</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect with Us</h4>
+            <ul>
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Make Money with Us</h4>
+            <ul>
+              <li><a href="#">Sell on ShopEase</a></li>
+              <li><a href="#">Become an Affiliate</a></li>
+              <li><a href="#">Advertise Your Products</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Let Us Help You</h4>
+            <ul>
+              <li><a href="#">Your Account</a></li>
+              <li><a href="#">Returns Center</a></li>
+              <li><a href="#">Help</a></li>
+              <li><a href="#">Shipping Rates</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-logo">
+            <span>Shop</span><span class="logo-accent">Ease</span>
+          </div>
+          <p>&copy; 2026 ShopEase, Inc. or its affiliates</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
